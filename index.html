@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f0b429">
+<title>محل الرضا - استوديو المحتوى</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<style>
+  :root{
+    --bg:#0f1115; --card:#1a1e27; --card2:#232836; --gold:#f0b429; --gold2:#ffd166;
+    --text:#f5f5f0; --muted:#9aa1b2; --ok:#3ddc84; --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; background:var(--bg); color:var(--text); font-family:'Segoe UI',Tahoma,Arial,sans-serif; padding-bottom:90px;}
+  header{padding:18px 16px 10px; display:flex; align-items:center; gap:12px; background:linear-gradient(180deg,#171a22,#0f1115);}
+  header img{width:52px;height:52px;border-radius:14px;}
+  header h1{margin:0;font-size:22px;color:var(--gold);}
+  header p{margin:2px 0 0;font-size:13px;color:var(--muted);}
+  main{padding:12px 16px; max-width:760px; margin:0 auto;}
+  .tab{display:none; animation:fade .2s;}
+  .tab.active{display:block;}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  nav{position:fixed; bottom:0; left:0; right:0; display:flex; background:#151923; border-top:1px solid #262c3b; z-index:50;}
+  nav button{flex:1; padding:12px 4px 14px; background:none; border:none; color:var(--muted); font-size:13px; font-family:inherit; display:flex; flex-direction:column; align-items:center; gap:4px;}
+  nav button .ic{font-size:22px;}
+  nav button.active{color:var(--gold);}
+  .card{background:var(--card); border:1px solid #262c3b; border-radius:16px; padding:16px; margin-bottom:14px;}
+  label{display:block; font-size:14px; color:var(--muted); margin:10px 0 6px;}
+  textarea,input[type=text],select{width:100%; background:var(--card2); color:var(--text); border:1px solid #313a4e; border-radius:12px; padding:12px; font-size:16px; font-family:inherit;}
+  textarea{min-height:80px; resize:vertical;}
+  input[type=range]{width:100%;}
+  .btn{display:block; width:100%; margin-top:14px; padding:14px; border:none; border-radius:14px; background:var(--gold); color:#1a1305; font-size:17px; font-weight:700; font-family:inherit; cursor:pointer;}
+  .btn:disabled{opacity:.5;}
+  .btn2{display:inline-block; padding:9px 14px; border:none; border-radius:10px; background:var(--card2); color:var(--text); font-size:14px; font-family:inherit; cursor:pointer; margin:4px 4px 0 0; border:1px solid #313a4e;}
+  .btn2.gold{background:var(--gold); color:#1a1305; border:none; font-weight:700;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .chip{background:var(--card2); border:1px solid #313a4e; color:var(--text); border-radius:999px; padding:8px 14px; font-size:13px; cursor:pointer;}
+  .status{margin-top:12px; font-size:14px; color:var(--muted); min-height:20px;}
+  .status.err{color:var(--bad);}
+  .status.ok{color:var(--ok);}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:12px;}
+  .gitem{background:var(--card2); border-radius:12px; overflow:hidden; border:1px solid #313a4e;}
+  .gitem img{width:100%; display:block; aspect-ratio:1; object-fit:cover; background:#0c0e13;}
+  .gitem .acts{display:flex; gap:6px; padding:8px;}
+  .gitem .acts button{flex:1; padding:7px 4px; font-size:12px; border:none; border-radius:8px; background:#2e3547; color:var(--text); cursor:pointer;}
+  .result-box{background:var(--card2); border-radius:12px; padding:14px; margin-top:12px; font-size:16px; line-height:1.9; white-space:pre-wrap; border:1px solid #313a4e;}
+  .slide-row{display:flex; gap:10px; align-items:center; background:var(--card2); border-radius:12px; padding:8px; margin-top:8px; border:1px solid #313a4e;}
+  .slide-row img{width:56px;height:56px;object-fit:cover;border-radius:8px; flex:none;}
+  .slide-row input{flex:1; min-width:0; padding:8px; font-size:14px;}
+  .slide-row button{flex:none; padding:8px 10px; border:none; border-radius:8px; background:#3a2b2b; color:#ffb3b3; cursor:pointer;}
+  video,audio{width:100%; border-radius:12px; margin-top:12px; background:#000;}
+  progress{width:100%; height:10px; margin-top:12px;}
+  .note{font-size:13px; color:var(--muted); background:#171b25; border:1px dashed #313a4e; padding:10px 12px; border-radius:10px; margin-top:12px; line-height:1.8;}
+  .spinner{display:inline-block; width:16px;height:16px;border:2px solid var(--muted);border-top-color:var(--gold);border-radius:50%;animation:sp 0.8s linear infinite; vertical-align:middle; margin-left:6px;}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:20px 0 10px;}
+  h3{margin:4px 0 8px; font-size:17px; color:var(--gold2);}
+</style>
+</head>
+<body>
+<header>
+  <img src="icon.svg" alt="محل الرضا">
+  <div>
+    <h1>محل الرضا</h1>
+    <p>استوديو المحتوى المجاني: صور ونصوص وأغاني وفيديو</p>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== IMAGES ==================== -->
+  <section class="tab active" id="tab-images">
+    <div class="card">
+      <h3>توليد صورة</h3>
+      <label>اكتب وصف الصورة اللي عايزها</label>
+      <textarea id="imgPrompt" placeholder="مثال: إعلان لمحل موبايلات فيه سماعات وشواحن وكابلات"></textarea>
+      <label>الستايل</label>
+      <select id="imgStyle">
+        <option value="">عادي</option>
+        <option value="realistic photo, advertising photography, professional lighting">إعلان واقعي</option>
+        <option value="colorful cartoon style, fun, vibrant">كرتون ملون</option>
+        <option value="flat design poster, bold colors, minimal">بوستر مسطح</option>
+        <option value="luxury gold and black theme, premium product shot">فخم ذهبي وأسود</option>
+      </select>
+      <label>المقاس</label>
+      <select id="imgSize">
+        <option value="1024x1024">مربع (بوستات)</option>
+        <option value="768x1344">طولي (ستوري / حالة واتساب)</option>
+        <option value="1344x768">عرضي (شاشة المحل)</option>
+      </select>
+      <button class="btn" id="genImgBtn" onclick="generateImage()">توليد الصورة</button>
+      <div class="status" id="imgStatus"></div>
+    </div>
+    <div class="card">
+      <h3>الصور اللي اتعملت</h3>
+      <div class="grid" id="imgGallery"></div>
+      <div class="note">حفظ: بينزل الصورة على الموبايل. للفيديو: بيضيفها لقائمة الفيديو في تبويب فيديو.</div>
+    </div>
+  </section>
+
+  <!-- ==================== TEXT ==================== -->
+  <section class="tab" id="tab-text">
+    <div class="card">
+      <h3>كتابة نص</h3>
+      <label>اختار نوع النص أو اكتب اللي عايزه بنفسك</label>
+      <div class="chips">
+        <button class="chip" onclick="preset('اكتب إعلان قوي وجذاب باللهجة المصرية لمحل الرضا لاكسسوارات الموبايل وخدمات الدفع والتحويلات')">إعلان للمحل</button>
+        <button class="chip" onclick="preset('اكتب بوست فيسبوك قصير وجذاب عن عروض الشواحن والسماعات في محل الرضا')">بوست فيسبوك</button>
+        <button class="chip" onclick="preset('اكتب رسالة واتساب مهذبة للزباين تفكرهم إن محل الرضا بيقدم خدمات فودافون كاش وانستا باي وشحن الرصيد')">رسالة واتساب</button>
+        <button class="chip" onclick="preset('اديني 10 أفكار جديدة لزيادة دخل محل اكسسوارات موبايل صغير في مصر')">أفكار للشغل</button>
+        <button class="chip" onclick="preset('اكتب كلمات أغنية مصرية شعبية قصيرة ومبهجة عن محل الرضا وخدماته')">كلمات أغنية</button>
+      </div>
+      <textarea id="txtPrompt" placeholder="اكتب طلبك هنا..."></textarea>
+      <button class="btn" id="genTxtBtn" onclick="generateText()">اكتب النص</button>
+      <div class="status" id="txtStatus"></div>
+      <div class="result-box" id="txtResult" style="display:none"></div>
+      <div id="txtActions" style="display:none; margin-top:8px;">
+        <button class="btn2 gold" onclick="copyText()">نسخ النص</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MUSIC ==================== -->
+  <section class="tab" id="tab-music">
+    <div class="card">
+      <h3>عمل أغنية (لحن تلقائي)</h3>
+      <div class="note">اللحن بيتعمل على الموبايل نفسه، مجاني ومن غير نت تقريبا. مش صوت مطرب، ده لحن موسيقي تقدر تحطه في الفيديو.</div>
+      <label>المزاج</label>
+      <select id="mood">
+        <option value="farah">فرح وحماس</option>
+        <option value="masri">مصري شعبي</option>
+        <option value="hadi">هادئ ورايق</option>
+        <option value="hazin">حزين وهادي</option>
+      </select>
+      <label>السرعة: <span id="bpmVal">110</span></label>
+      <input type="range" id="bpm" min="80" max="150" value="110" oninput="bpmVal.textContent=this.value">
+      <label>المدة</label>
+      <select id="dur">
+        <option value="15">15 ثانية</option>
+        <option value="30" selected>30 ثانية</option>
+        <option value="60">دقيقة</option>
+      </select>
+      <button class="btn" id="tuneBtn" onclick="makeTune()">توليد اللحن وتشغيله</button>
+      <button class="btn2" id="stopTuneBtn" style="display:none" onclick="stopTune()">إيقاف</button>
+      <div class="status" id="tuneStatus"></div>
+      <div id="tuneResult" style="display:none">
+        <audio id="tunePlayer" controls></audio>
+        <button class="btn2 gold" onclick="downloadTune()">حفظ الأغنية</button>
+        <button class="btn2" onclick="shareTune()">مشاركة</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>كلمات أغنية</h3>
+      <label>عايز كلمات عن إيه؟</label>
+      <textarea id="lyricsPrompt" placeholder="مثال: أغنية مبهجة عن محل الرضا وخدماته"></textarea>
+      <button class="btn" onclick="writeLyrics()">اكتب الكلمات</button>
+      <div class="status" id="lyricsStatus"></div>
+      <div class="result-box" id="lyricsResult" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIDEO ==================== -->
+  <section class="tab" id="tab-video">
+    <div class="card">
+      <h3>عمل فيديو من صور</h3>
+      <div class="note">الفيديو بيتعمل على الموبايل نفسه من الصور والصوت اللي بتختارهم. متقفلش الصفحة وهو بيشتغل.</div>
+      <button class="btn2 gold" onclick="document.getElementById('filePicker').click()">إضافة صور من الموبايل</button>
+      <input type="file" id="filePicker" accept="image/*" multiple style="display:none">
+      <div id="slidesList"></div>
+      <label>نص يظهر على الفيديو (اختياري)</label>
+      <input type="text" id="videoText" placeholder="مثال: محل الرضا - كل اللي محتاجه لموبايلك">
+      <label>مدة كل صورة</label>
+      <select id="secPerSlide">
+        <option value="2">ثانيتين</option>
+        <option value="3" selected>3 ثواني</option>
+        <option value="4">4 ثواني</option>
+        <option value="5">5 ثواني</option>
+      </select>
+      <label>الاتجاه</label>
+      <select id="orient">
+        <option value="p">طولي (ستوري / حالة)</option>
+        <option value="l">عرضي (شاشة المحل)</option>
+      </select>
+      <label>الصوت</label>
+      <select id="audioChoice">
+        <option value="tune">آخر لحن اتعمل في تبويب أغاني</option>
+        <option value="file">ملف صوت من الموبايل</option>
+        <option value="none">بدون صوت</option>
+      </select>
+      <input type="file" id="audioPicker" accept="audio/*" style="display:none">
+      <button class="btn" id="renderBtn" onclick="renderVideo()">اصنع الفيديو</button>
+      <div class="status" id="vidStatus"></div>
+      <progress id="vidProg" value="0" max="1" style="display:none"></progress>
+      <video id="vidResult" controls playsinline style="display:none"></video>
+      <div id="vidActions" style="display:none">
+        <button class="btn2 gold" onclick="downloadVideo()">حفظ الفيديو</button>
+        <button class="btn2" onclick="shareVideo()">مشاركة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ASSISTANT ==================== -->
+  <section class="tab" id="tab-chat">
+    <div class="card">
+      <h3>مساعد محل الرضا</h3>
+      <div class="note">مساعد ذكي بيتكلم بالمصري. اسأله عن خدمات المحل أو خليه يكتبلك إعلان أو يرد على زبون. مجاني، وممكن يرد متأخر شوية وقت الضغط.</div>
+      <div id="chatLog" style="margin-top:12px; max-height:420px; overflow-y:auto;"></div>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <input type="text" id="chatInput" placeholder="اكتب رسالتك..." style="flex:1;">
+        <button class="btn2 gold" id="chatSendBtn" onclick="sendChat()" style="margin:0; padding:12px 18px;">ابعت</button>
+      </div>
+      <div class="status" id="chatStatus"></div>
+    </div>
+  </section>
+
+  <footer>اتعمل لمحل الرضا. كل الأدوات هنا مجانية.</footer>
+</main>
+
+<nav>
+  <button class="active" onclick="showTab('images',this)"><span class="ic">🖼️</span>صور</button>
+  <button onclick="showTab('text',this)"><span class="ic">✍️</span>نصوص</button>
+  <button onclick="showTab('music',this)"><span class="ic">🎵</span>أغاني</button>
+  <button onclick="showTab('video',this)"><span class="ic">🎬</span>فيديو</button>
+  <button onclick="showTab('chat',this)"><span class="ic">💬</span>مساعد</button>
+</nav>
+
+<script>
+"use strict";
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+
+function showTab(name,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setStatus(id,msg,cls){const el=document.getElementById(id); el.className='status '+(cls||''); el.innerHTML=msg;}
+function preset(t){document.getElementById('txtPrompt').value=t;}
+
+/* ---------------- Images ---------------- */
+const generated=[]; // {url,w,h}
+function generateImage(attempt){
+  attempt=attempt||0;
+  const p=document.getElementById('imgPrompt').value.trim();
+  if(!p){setStatus('imgStatus','اكتب وصف الصورة الأول','err');return;}
+  const style=document.getElementById('imgStyle').value;
+  const [w,h]=document.getElementById('imgSize').value.split('x').map(Number);
+  const full=style? p+', '+style : p;
+  const seed=Math.floor(Math.random()*1e9);
+  const url='https://image.pollinations.ai/prompt/'+encodeURIComponent(full)+'?width='+w+'&height='+h+'&seed='+seed+'&nologo=true';
+  const btn=document.getElementById('genImgBtn'); btn.disabled=true;
+  setStatus('imgStatus','<span class="spinner"></span> بيولد الصورة... ممكن ياخد حتى دقيقة');
+  const img=new Image(); img.crossOrigin='anonymous';
+  img.onload=()=>{btn.disabled=false; setStatus('imgStatus','الصورة جاهزة','ok'); addToGallery(url,w,h);};
+  img.onerror=()=>{
+    if(attempt<2){
+      setStatus('imgStatus','<span class="spinner"></span> السيرفر مشغول، بيحاول تاني لوحده...');
+      setTimeout(()=>generateImage(attempt+1),15000);
+    }else{
+      btn.disabled=false;
+      setStatus('imgStatus','السيرفر مشغول دلوقتي. اضغط توليد تاني بعد دقيقة','err');
+    }
+  };
+  img.src=url;
+}
+function addToGallery(url,w,h){
+  generated.unshift({url,w,h});
+  const g=document.getElementById('imgGallery');
+  const d=document.createElement('div'); d.className='gitem';
+  d.innerHTML='<img crossorigin="anonymous" src="'+url+'">'+
+    '<div class="acts"><button class="dl">حفظ</button><button class="vid">للفيديو</button></div>';
+  d.querySelector('.dl').onclick=()=>downloadURL(url,'image-'+Date.now()+'.jpg');
+  d.querySelector('.vid').onclick=()=>{addSlide(url); setStatus('imgStatus','اتضافت لقائمة الفيديو','ok');};
+  g.prepend(d);
+}
+async function downloadURL(url,name){
+  try{
+    const r=await fetch(url); const b=await r.blob();
+    const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  }catch(e){ window.open(url,'_blank'); }
+}
+
+/* ---------------- Text ---------------- */
+async function generateText(){
+  const p=document.getElementById('txtPrompt').value.trim();
+  if(!p){setStatus('txtStatus','اكتب طلبك الأول','err');return;}
+  const btn=document.getElementById('genTxtBtn'); btn.disabled=true;
+  setStatus('txtStatus','<span class="spinner"></span> بيكتب...');
+  try{
+    const prompt='أنت مساعد مصري بيكتب بالعربي. اكتب رد عملي ومباشر من غير مقدمات طويلة. الطلب: '+p;
+    const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt));
+    if(!r.ok) throw new Error('bad');
+    const t=await r.text();
+    const box=document.getElementById('txtResult'); box.style.display='block'; box.textContent=t;
+    document.getElementById('txtActions').style.display='block';
+    setStatus('txtStatus','النص جاهز','ok');
+  }catch(e){ setStatus('txtStatus','حصلت مشكلة. جرب تاني بعد شوية','err'); }
+  btn.disabled=false;
+}
+function copyText(){
+  const t=document.getElementById('txtResult').textContent;
+  navigator.clipboard.writeText(t).then(()=>setStatus('txtStatus','اتنسخ','ok')).catch(()=>{});
+}
+async function writeLyrics(){
+  const p=document.getElementById('lyricsPrompt').value.trim()||'أغنية مبهجة عن محل الرضا';
+  setStatus('lyricsStatus','<span class="spinner"></span> بيكتب الكلمات...');
+  try{
+    const prompt='اكتب كلمات أغنية مصرية شعبية قصيرة (مقطعين وكورال) عن: '+p;
+    const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt));
+    if(!r.ok) throw new Error('bad');
+    const t=await r.text();
+    const box=document.getElementById('lyricsResult'); box.style.display='block'; box.textContent=t;
+    setStatus('lyricsStatus','الكلمات جاهزة','ok');
+  }catch(e){ setStatus('lyricsStatus','حصلت مشكلة. جرب تاني','err'); }
+}
+
+/* ---------------- Music (procedural tune) ---------------- */
+const SCALES={farah:[0,2,4,5,7,9,11],hazin:[0,2,3,5,7,8,10],masri:[0,1,4,5,7,8,10],hadi:[0,2,4,7,9]};
+let actx=null, tuneNodes=[], lastTuneBlob=null, tuneRecorder=null;
+function scaleFreq(root,scale,deg){
+  const len=scale.length;
+  const semi=scale[((deg%len)+len)%len]+12*Math.floor(deg/len);
+  return root*Math.pow(2,semi/12);
+}
+function makeTune(){
+  stopTune();
+  const mood=document.getElementById('mood').value;
+  const bpm=+document.getElementById('bpm').value;
+  const seconds=+document.getElementById('dur').value;
+  const scale=SCALES[mood];
+  const root=mood==='hazin'?196:220;
+  actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==='suspended') actx.resume();
+  const master=actx.createGain(); master.gain.value=0.8;
+  const dest=actx.createMediaStreamDestination();
+  master.connect(actx.destination); master.connect(dest);
+  const beat=60/bpm, t0=actx.currentTime+0.15, totalBeats=Math.floor(seconds/beat);
+  const notes=[];
+  // melody: random walk on scale degrees, eighth notes
+  let deg=7;
+  for(let i=0;i<totalBeats*2;i++){
+    const t=t0+i*beat/2;
+    if(Math.random()<0.16) continue; // rest
+    deg+=Math.floor(Math.random()*5)-2; deg=Math.max(0,Math.min(14,deg));
+    const f=scaleFreq(root,scale,deg);
+    const o=actx.createOscillator(); o.type=mood==='masri'?'sawtooth':'triangle';
+    o.frequency.value=f;
+    const g=actx.createGain();
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.22,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.001,t+beat*0.5);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+beat*0.55);
+    tuneNodes.push(o);
+  }
+  // bass each beat: root/fifth
+  for(let b=0;b<totalBeats;b++){
+    const t=t0+b*beat;
+    const f=root/2*(b%4===3?1.5:1);
+    const o=actx.createOscillator(); o.type='sine'; o.frequency.value=f;
+    const g=actx.createGain();
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.25,t+0.03);
+    g.gain.exponentialRampToValueAtTime(0.001,t+beat*0.9);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+beat);
+    tuneNodes.push(o);
+    // percussion: kick on beat, hat on offbeat (skip hats for calm)
+    const k=actx.createOscillator(); k.type='sine';
+    k.frequency.setValueAtTime(120,t); k.frequency.exponentialRampToValueAtTime(45,t+0.12);
+    const kg=actx.createGain(); kg.gain.setValueAtTime(0.5,t); kg.gain.exponentialRampToValueAtTime(0.001,t+0.15);
+    k.connect(kg); kg.connect(master); k.start(t); k.stop(t+0.2); tuneNodes.push(k);
+    if(mood!=='hadi'){
+      const buf=actx.createBuffer(1,2205,44100); const ch=buf.getChannelData(0);
+      for(let j=0;j<2205;j++) ch[j]=(Math.random()*2-1)*(1-j/2205);
+      const n=actx.createBufferSource(); n.buffer=buf;
+      const ng=actx.createGain(); ng.gain.setValueAtTime(0.12,t+beat/2); ng.gain.exponentialRampToValueAtTime(0.001,t+beat/2+0.05);
+      n.connect(ng); ng.connect(master); n.start(t+beat/2); tuneNodes.push(n);
+    }
+  }
+  const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
+  const chunks=[];
+  try{ tuneRecorder=new MediaRecorder(dest.stream,mime?{mimeType:mime}:undefined); }catch(e){ tuneRecorder=null; }
+  if(tuneRecorder){
+    tuneRecorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    tuneRecorder.onstop=()=>{
+      lastTuneBlob=new Blob(chunks,{type:tuneRecorder.mimeType||'audio/webm'});
+      const url=URL.createObjectURL(lastTuneBlob);
+      const player=document.getElementById('tunePlayer'); player.src=url;
+      document.getElementById('tuneResult').style.display='block';
+      document.getElementById('stopTuneBtn').style.display='none';
+      setStatus('tuneStatus','اللحن جاهز. تقدر تحفظه أو تحطه في الفيديو','ok');
+    };
+    tuneRecorder.start();
+  }
+  document.getElementById('stopTuneBtn').style.display='inline-block';
+  setStatus('tuneStatus','<span class="spinner"></span> اللحن شغال... مدته '+seconds+' ثانية');
+  const endTimer=setTimeout(()=>{ if(tuneRecorder&&tuneRecorder.state==='recording') tuneRecorder.stop(); document.getElementById('stopTuneBtn').style.display='none'; }, seconds*1000+600);
+  tuneNodes.push({stop:()=>clearTimeout(endTimer)});
+}
+function stopTune(){
+  tuneNodes.forEach(n=>{try{n.stop()}catch(e){}});
+  tuneNodes=[];
+  if(tuneRecorder&&tuneRecorder.state==='recording') tuneRecorder.stop();
+  document.getElementById('stopTuneBtn').style.display='none';
+}
+function downloadTune(){
+  if(!lastTuneBlob)return;
+  const ext=(lastTuneBlob.type||'').includes('mp4')?'m4a':'webm';
+  const a=document.createElement('a'); a.href=URL.createObjectURL(lastTuneBlob); a.download='tune-'+Date.now()+'.'+ext; a.click();
+}
+function shareTune(){ shareBlob(lastTuneBlob,'tune.webm'); }
+async function shareBlob(blob,name){
+  if(!blob)return;
+  try{
+    const f=new File([blob],name,{type:blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; }
+  }catch(e){}
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+}
+
+/* ---------------- Assistant chat ---------------- */
+const chatHistory=[];
+const CHAT_SYSTEM='أنت مساعد محل الرضا، محل اكسسوارات موبايل وخدمات دفع في مصر. بتتكلم باللهجة المصرية العامية بشكل ودود ومختصر. بتعرف خدمات المحل: فودافون كاش، انستا باي، شحن رصيد، دفع فواتير، سماعات وشواحن وكابلات. بتساعد صاحب المحل في كتابة إعلانات وبوستات وردود على الزباين وأفكار للشغل. لو مش عارف حاجة قول مش متأكد. ردودك قصيرة وعملية.';
+function addMsg(role,text){
+  const log=document.getElementById('chatLog');
+  const d=document.createElement('div');
+  d.style.cssText='margin:8px 0; padding:10px 14px; border-radius:14px; max-width:88%; line-height:1.8; white-space:pre-wrap; font-size:15px;';
+  if(role==='user'){ d.style.background='var(--gold)'; d.style.color='#1a1305'; d.style.marginRight='auto'; }
+  else { d.style.background='var(--card2)'; d.style.border='1px solid #313a4e'; }
+  d.textContent=text;
+  log.appendChild(d); log.scrollTop=log.scrollHeight;
+}
+async function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const msg=inp.value.trim(); if(!msg)return;
+  inp.value=''; addMsg('user',msg);
+  chatHistory.push({role:'user',content:msg});
+  const btn=document.getElementById('chatSendBtn'); btn.disabled=true;
+  setStatus('chatStatus','<span class="spinner"></span> بيفكر...');
+  try{
+    const r=await fetch('https://text.pollinations.ai/openai',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'openai', messages:[{role:'system',content:CHAT_SYSTEM},...chatHistory.slice(-20)]})
+    });
+    if(!r.ok) throw new Error('bad');
+    const data=await r.json();
+    const reply=(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||'معلش، معرفتش أرد دلوقتي.';
+    chatHistory.push({role:'assistant',content:reply});
+    addMsg('assistant',reply);
+    setStatus('chatStatus','');
+  }catch(e){
+    setStatus('chatStatus','حصلت مشكلة في الاتصال. جرب تاني بعد شوية','err');
+  }
+  btn.disabled=false;
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const ci=document.getElementById('chatInput');
+  if(ci) ci.addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+});
+
+/* ---------------- Video (slideshow) ---------------- */
+const slides=[]; // {url, text}
+let lastVideoBlob=null, lastVideoExt='webm';
+function addSlide(url){
+  slides.push({url,text:''});
+  drawSlides();
+}
+function drawSlides(){
+  const list=document.getElementById('slidesList'); list.innerHTML='';
+  slides.forEach((s,i)=>{
+    const row=document.createElement('div'); row.className='slide-row';
+    row.innerHTML='<img crossorigin="anonymous" src="'+s.url+'">';
+    const inp=document.createElement('input'); inp.type='text'; inp.placeholder='نص على الصورة دي (اختياري)'; inp.value=s.text;
+    inp.oninput=()=>{s.text=inp.value;};
+    const del=document.createElement('button'); del.textContent='حذف';
+    del.onclick=()=>{slides.splice(i,1); drawSlides();};
+    row.appendChild(inp); row.appendChild(del); list.appendChild(row);
+  });
+}
+document.getElementById('filePicker').addEventListener('change',e=>{
+  [...e.target.files].forEach(f=>{ addSlide(URL.createObjectURL(f)); });
+  e.target.value='';
+});
+document.getElementById('audioChoice').addEventListener('change',e=>{
+  if(e.target.value==='file') document.getElementById('audioPicker').click();
+});
+let uploadedAudio=null;
+document.getElementById('audioPicker').addEventListener('change',e=>{
+  uploadedAudio=e.target.files[0]||null;
+});
+function loadImg(url){
+  return new Promise((res,rej)=>{
+    const img=new Image(); img.crossOrigin='anonymous';
+    img.onload=()=>res(img); img.onerror=rej; img.src=url;
+  });
+}
+function wrapText(ctx,text,maxW){
+  const words=text.split(/\s+/); const lines=[]; let line='';
+  words.forEach(w=>{
+    const test=line?line+' '+w:w;
+    if(ctx.measureText(test).width>maxW&&line){lines.push(line); line=w;} else line=test;
+  });
+  if(line)lines.push(line);
+  return lines;
+}
+async function renderVideo(){
+  if(!slides.length){setStatus('vidStatus','ضيف صور الأول من تبويب صور أو من الموبايل','err');return;}
+  const btn=document.getElementById('renderBtn'); btn.disabled=true;
+  const prog=document.getElementById('vidProg'); prog.style.display='block'; prog.value=0;
+  const secPer=+document.getElementById('secPerSlide').value;
+  const landscape=document.getElementById('orient').value==='l';
+  const W=landscape?1280:720, H=landscape?720:1280;
+  const total=slides.length*secPer;
+  setStatus('vidStatus','<span class="spinner"></span> بيجهز الصور...');
+  let imgs;
+  try{ imgs=await Promise.all(slides.map(s=>loadImg(s.url))); }
+  catch(e){ setStatus('vidStatus','في صورة مفتحتش. جرب تاني','err'); btn.disabled=false; return; }
+  const canvas=document.createElement('canvas'); canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  const vstream=canvas.captureStream(30);
+  let combined=vstream;
+  let rctx=null, asrc=null;
+  const audioChoice=document.getElementById('audioChoice').value;
+  const audioBlob=audioChoice==='tune'?lastTuneBlob:(audioChoice==='file'?uploadedAudio:null);
+  if(audioBlob){
+    try{
+      rctx=new (window.AudioContext||window.webkitAudioContext)();
+      const buf=await rctx.decodeAudioData(await audioBlob.arrayBuffer());
+      const dest=rctx.createMediaStreamDestination();
+      asrc=rctx.createBufferSource(); asrc.buffer=buf; asrc.loop=true; asrc.connect(dest); asrc.start();
+      combined=new MediaStream([...vstream.getVideoTracks(),...dest.stream.getAudioTracks()]);
+    }catch(e){ combined=vstream; }
+  }
+  const mimes=['video/mp4;codecs="avc1.42E01E,mp4a.40.2"','video/mp4','video/webm;codecs=vp9,opus','video/webm'];
+  const mime=mimes.find(m=>MediaRecorder.isTypeSupported(m))||'';
+  lastVideoExt=mime.includes('mp4')?'mp4':'webm';
+  const rec=new MediaRecorder(combined,{mimeType:mime||undefined,videoBitsPerSecond:4000000});
+  const chunks=[]; rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  const done=new Promise(res=>{rec.onstop=res;});
+  rec.start();
+  const globalText=document.getElementById('videoText').value.trim();
+  const start=performance.now();
+  function coverDraw(img,scale,dx,dy){
+    const iw=img.width, ih=img.height;
+    const s=Math.max(W/iw,H/ih)*scale;
+    const w=iw*s, h=ih*s;
+    ctx.drawImage(img,(W-w)/2+dx,(H-h)/2+dy,w,h);
+  }
+  function frame(now){
+    const el=(now-start)/1000;
+    if(el>=total){
+      rec.stop();
+      if(asrc){try{asrc.stop()}catch(e){}}
+      return;
+    }
+    const idx=Math.floor(el/secPer), st=el-idx*secPer, p=st/secPer;
+    const zoom=1+0.08*p;
+    const dx=(idx%2?1:-1)*10*p, dy=(idx%2?-1:1)*6*p;
+    ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+    coverDraw(imgs[idx],zoom,dx,dy);
+    // fade in/out
+    const fade=Math.min(1,Math.min(st/0.4,(secPer-st)/0.4));
+    if(fade<1){ctx.fillStyle='rgba(0,0,0,'+(1-fade)+')'; ctx.fillRect(0,0,W,H);}
+    const txt=slides[idx].text||globalText;
+    if(txt){
+      const grad=ctx.createLinearGradient(0,H*0.6,0,H);
+      grad.addColorStop(0,'rgba(0,0,0,0)'); grad.addColorStop(1,'rgba(0,0,0,0.75)');
+      ctx.fillStyle=grad; ctx.fillRect(0,H*0.6,W,H*0.4);
+      ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.direction='rtl';
+      const fs=landscape?44:40;
+      ctx.font='bold '+fs+'px Tahoma, Arial';
+      const lines=wrapText(ctx,txt,W-80);
+      lines.forEach((ln,li)=>{ ctx.fillText(ln,W/2,H-40-(lines.length-1-li)*(fs+10)); });
+    }
+    // watermark
+    ctx.font='bold 22px Tahoma, Arial'; ctx.fillStyle='rgba(240,180,41,0.9)'; ctx.textAlign='left'; ctx.direction='ltr';
+    ctx.fillText('محل الرضا',20,34);
+    prog.value=el/total;
+    setStatus('vidStatus','<span class="spinner"></span> بيصنع الفيديو... '+Math.round(el/total*100)+'%');
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  await done;
+  lastVideoBlob=new Blob(chunks,{type:mime||'video/webm'});
+  const url=URL.createObjectURL(lastVideoBlob);
+  const v=document.getElementById('vidResult'); v.src=url; v.style.display='block';
+  document.getElementById('vidActions').style.display='block';
+  prog.value=1;
+  setStatus('vidStatus','الفيديو جاهز ('+lastVideoExt+')','ok');
+  btn.disabled=false;
+}
+function downloadVideo(){
+  if(!lastVideoBlob)return;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(lastVideoBlob);
+  a.download='video-'+Date.now()+'.'+lastVideoExt; a.click();
+}
+function shareVideo(){ shareBlob(lastVideoBlob,'video.'+lastVideoExt); }
+</script>
+</body>
+</html>
